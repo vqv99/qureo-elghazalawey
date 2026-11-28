@@ -651,4 +651,4 @@ app.post('/api/quick/order', (req, res) => {
 
 app.get('/api/quick/status', (req, res) => {
   const code = req.query.code || '';
-  const order = DB.quickOrders[code]
+  const order = DB.quickOrders[code];
