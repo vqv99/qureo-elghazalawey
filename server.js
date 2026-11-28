@@ -656,4 +656,67 @@ app.post('/api/quick/order', (req, res) => {
 
 app.get('/api/quick/status', (req, res) => {
   const code = req.query.code || '';
-  const order = DB.quickOrders[cod
+  const order = DB.quickOrders[code];
+  if (!order) return res.json({ ok: false, error: 'الطلب مش موجود.' });
+
+  const run = Object.values(SESSIONS).find(s => s.quickOrderCode === code);
+  if (run) {
+    return res.json({
+      ok: true, status: order.status, plan: order.plan,
+      run: {
+        running: run.running,
+        logs: (run.activity || []).slice(-40),
+        exit: run.exitCode,
+        course_label: run.course || '',
+      },
+      progress: { completed: new Array(run.completed).fill(1) },
+    });
+  }
+
+  res.json({ ok: true, status: order.status, plan: order.plan, price: order.price });
+});
+
+app.post('/api/quick/solve', (req, res) => {
+  const { code, course, id, password } = req.body || {};
+  const order = DB.quickOrders[code];
+  if (!order) return res.json({ ok: false, error: 'الطلب مش موجود.' });
+
+  const userKey       = uid('QR');
+  const progressToken = uid('PT');
+
+  SESSIONS[userKey] = {
+    userKey, progressToken,
+    code: id, password, course,
+    quickOrderCode: code,
+    running: false, queued: false, queuePos: 0,
+    activity: [], completed: 0, lastChapter: '', startedAt: now(), exitCode: null,
+  };
+
+  DB.queue.push(userKey);
+  saveData(DB);
+  processQueue();
+
+  res.json({ ok: true, course_label: course });
+});
+
+// ═══════════════════════════════════════════════════════════════
+// 13. SPA FALLBACK
+// ═══════════════════════════════════════════════════════════════
+app.get('*', (_req, res) => {
+  res.sendFile(path.join(__dirname, 'index.html'));
+});
+
+// ═══════════════════════════════════════════════════════════════
+// 14. START
+// ═══════════════════════════════════════════════════════════════
+app.listen(PORT, '0.0.0.0', () => {
+  console.log('');
+  console.log('  ✅  QUREO Solver Server شغال');
+  console.log(`  🌐  http://localhost:${PORT}`);
+  console.log('');
+  console.log('  كلمة سر VIP:', VIP_PASSWORD);
+  console.log('  غيّرها: set VIP_PASSWORD=كلمتك && node server.js');
+  console.log('');
+  console.log('  عشان الحل الفعلي يشتغل: npm install puppeteer');
+  console.log('');
+});
