@@ -163,7 +163,7 @@ if (!deviceFp) {
   storageLocal.setItem('qureoFp', deviceFp);
 }
 
-const form = document.querySelector('#solve-form');
+  const form = document.querySelector('#solve-form');
 const button = document.querySelector('#start-button');
 const statusBox = document.querySelector('#status');
 const chaptersBox = document.querySelector('#chapters');
