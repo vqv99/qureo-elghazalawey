@@ -164,7 +164,8 @@ if (!deviceFp) {
 }
 
 const form = document.querySelector('#solve-form');
-const button = document.querySelector('#start-button');
+// غيرنا الاسم من start-button إلى vip-start-button ليتوافق مع الـ HTML الجديد
+const button = document.querySelector('#vip-start-button'); 
 const statusBox = document.querySelector('#status');
 const chaptersBox = document.querySelector('#chapters');
 const activityBox = document.querySelector('#activity');
