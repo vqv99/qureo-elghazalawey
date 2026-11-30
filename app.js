@@ -563,16 +563,12 @@ btnNext.addEventListener('click', () => {
   showStep(step + 1);
 });
 btnBack.addEventListener('click', () => showStep(step - 1));
-
-let joinCompleted = storageSession.getItem('qureoJoined') === 'true';
-if (joinCompleted) {
-  joinModal.classList.add('hidden');
-  syncStartButton();
-  showSelection();
-} else {
-  applyLanguage();
-}
-function completeJoin() {
+let joinCompleted = true;
+joinModal.classList.add('hidden');
+syncStartButton();
+showSelection();
+  {
+function completeJoin() 
   joinCompleted = true;
   // Storage can be unavailable in private/embedded browsers. Continue anyway.
   storageSession.setItem('qureoJoined', 'true');
