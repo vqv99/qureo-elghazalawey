@@ -162,10 +162,8 @@ if (!deviceFp) {
   deviceFp = 'fp-' + Math.random().toString(36).slice(2) + '-' + Date.now().toString(36);
   storageLocal.setItem('qureoFp', deviceFp);
 }
-
-const form = document.querySelector('#solve-form');
-// غيرنا الاسم من start-button إلى vip-start-button ليتوافق مع الـ HTML الجديد
-const button = document.querySelector('#vip-start-button'); 
+  
+const button = document.querySelector('#start-button');
 const statusBox = document.querySelector('#status');
 const chaptersBox = document.querySelector('#chapters');
 const activityBox = document.querySelector('#activity');
